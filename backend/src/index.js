@@ -209,9 +209,10 @@ app.post('/api/v1/catalog/import-csv', (req, res, next) => {
       throw error
     }
 
+    const repoRoot = path.join(__dirname, '..', '..')
     const absolutePath = path.isAbsolute(dataPath)
       ? dataPath
-      : path.join(process.cwd(), csvPath)
+      : path.join(repoRoot, dataPath)
 
     if (!fs.existsSync(absolutePath)) {
       const error = new Error(`Data file not found at ${absolutePath}`)

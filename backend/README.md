@@ -204,7 +204,7 @@ Invalid rows are skipped; the endpoint never fails due to a single bad row.
 
 #### 3.5 Import from CSV (from your scraper)
 
-Your scraper currently writes `data/products.csv`. You can either:
+Your Python data generator (`dataCollection/scrapper.py`) writes `data/products.csv`. You can either:
 
 - Convert that CSV to JSON in Python and call **Bulk Import (JSON)**, or
 - Use this helper endpoint to import directly from CSV.
@@ -215,11 +215,11 @@ Your scraper currently writes `data/products.csv`. You can either:
 
 ```json
 {
-  "path": "dataCollection/data/products.csv"
+  "path": "data/products.csv"
 }
 ```
 
-The path can be **absolute** or **relative to the project root** (where you run `npm run dev`).
+The path can be **absolute** or **relative to the repo root**.
 
 **Sample Response**
 
